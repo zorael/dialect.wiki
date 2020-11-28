@@ -22,8 +22,8 @@ struct IRCEvent
     string aux;
     string tags;
     uint num;
-    int count;
-    int altcount;
+    long count;
+    long altcount;
     long time;
     string errors;
 
@@ -41,6 +41,7 @@ struct IRCUser
     enum Class { /* ... */ }
 
     string nickname;
+    string realName;
     string ident;
     string address;
     string account;
@@ -77,6 +78,7 @@ The `IRCEvent`:
 
 The `dialect.defs.IRCUser`:
 * `nickname`, simply the nickname of the user in question.
+* `realName`, or surprisingly, what is usually referred to as the "real name" field. Also known as `GECOS`.
 * `ident`, or the Identification protocol (`IDENT`) identifier of the user. The server doesn't have one but all other users do on conventional servers.
 * `address`, or either the hostname or IP of the sender, depending on availability. All users have this, though some network services like `NickServ` may have theirs artificially changed. Some servers also provide *cloaks* that mask your real address, to provide anonymity and to show affiliation with projects. If the `IRCUser` is the server, the server's address is stored here, and the nickname is blank.
 * `account`; what *services account* the user is logged on as. It is the main way for the bot to uniquely identify people, as nicknames can be changed freely on conventional servers (i.e. not Twitch).
