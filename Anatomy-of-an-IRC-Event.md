@@ -76,7 +76,7 @@ The `IRCEvent`:
 * `emotes` (version `TwitchSupport`), or a listing of which Twitch emotes are present in the content string, and where they are.
 * `id` (version `TwitchSupport`), or the alphanumerical *id* of the message on Twitch servers. Mostly useless.
 
-The `dialect.defs.IRCUser`:
+The `IRCUser`:
 * `nickname`, simply the nickname of the user in question.
 * `realName`, or surprisingly, what is usually referred to as the "real name" field. Also known as `GECOS`.
 * `ident`, or the Identification protocol (`IDENT`) identifier of the user. The server doesn't have one but all other users do on conventional servers.
