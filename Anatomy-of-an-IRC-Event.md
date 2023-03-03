@@ -19,11 +19,10 @@ struct IRCEvent
     IRCUser target;
     string channel;
     string content;
-    string aux;
+    string[16] aux;
     string tags;
     uint num;
-    long count;
-    long altcount;
+    Nullable!long[16] counts;
     long time;
     string errors;
 
@@ -65,12 +64,12 @@ The `IRCEvent`:
 * `sender`, an `IRCUser` representing the person from whom the event originated. If the sender has no nickname, the sender is the server itself.
 * `target`, likewise an `IRCUser` though representing the target of the event, where such makes sense.
 * `channel`, or in which channel the event took place, where applicable. It can also refer to which channel an event is targeted towards, such as the target of an `INVITE`. In either case it is always a channel, and it will be empty if the event doesn't really relate to any channel, such as a private message `QUERY`.
-* `content`, or the main body of an event. For instance, in a `CHAN` or `QUERY` event this is the message sent. In a `KICK` event, it is the reason given.
-* `aux`, or simply auxiliary information pertaining to the event. In a `MODE` event where someone changes the *mode* of something in a channel, `content` may house the address mask of a user, leaving `aux` to contain the mode change itself, such as `+o` for giving someone channel operator status.
+* `content`, or the main body of an event. For instance, in a `CHAN` or `QUERY` event this is the message sent. In a `KICK` event, it is the reason given.    long altcount;
+
+* `aux`, or simply auxiliary information pertaining to the event. This is an array of 16 strings, and what it contains strongly differs between different event types.  In a `MODE` event where someone changes the *mode* of something in a channel, `content` may house the address mask of a user, leaving `aux[0]` to contain the mode change itself, such as `+o` for giving someone channel operator status.
 * `tags`, or the **IRCv3** tags\[1\] that accompany the message. These are prepended before the actual server strings on some servers; mainly Twitch, where they contain detailed information about the event.
 * `num`, or the numeric value of a numeric type. Some types don't come in easy human-readable text but rather as a three-figure number, which we parse into something that *is* readable and easy to reason about. The number itself remain in the `num` member.
-* `count`, or a general counter in the context of the event type. In `RPL_CREATIONTIME` events it is the UNIX time of when a channel was created.
-* `altcount`, or just an additional `count`, where such makes sense. It turns out there are often two but rarely three.
+* `counts`, or a general `Nullable` counters in the context of the event type. In `RPL_CREATIONTIME` events, `counts[0].get` it is the UNIX time of when a channel was created.
 * `time`, or simply a timestamp of when the event triggered. Expressed in UNIX time.
 * `errors`, or a string with whatever errors were encountered during parsing. In a normal build these are also printed out as they are encountered mid-parsing, but they are also always stored here for other use.
 * `emotes` (version `TwitchSupport`), or a listing of which Twitch emotes are present in the content string, and where they are.
